@@ -28,26 +28,11 @@ python3 -B herdr/install.py --windows-home /mnt/c/Users/<WindowsUser>
 python3 -B agent-orchestrator/install.py --windows-home /mnt/c/Users/<WindowsUser>
 ```
 
-## Claude usage
-
-[`claude-usage/`](claude-usage/README.md) displays Claude Code's **account quota** (5-hour and weekly), not context-window fullness or estimated token costs. A relay in WSL wraps the existing Claude Code statusline and writes only quota percentages and reset timestamps to a Windows-readable snapshot; a PowerShell provider displays it. No tokens, cookies, transcripts or project paths are read or stored.
-
-```sh
-python3 claude-usage/install.py --windows-home /mnt/c/Users/<WindowsUser>
-```
-
-This preserves the current statusline and backs up the Claude settings. See its README for limits and data flow.
-
 ## Development
 
 ```sh
 python3 -B -m unittest discover -s herdr/tests
 python3 -B -m unittest discover -s agent-orchestrator/tests
-python3 -B -m unittest discover -s claude-usage/tests
 ```
 
 Backups and applet state stay under `~/.local/state/illium-applet-collection/`, the name these applets were first published under.
-
-## Attribution
-
-Independent, unofficial integration; not affiliated with Anthropic. Claude is an Anthropic trademark. The Claude silhouette comes from Simple Icons (CC0); see [icon provenance and trademark notice](claude-usage/ICON-SOURCE.md).
