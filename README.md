@@ -12,6 +12,16 @@ The bundled `illium-terminal.exe` opens PowerShell by default. To open WSL inste
 command = ["wsl.exe", "--distribution", "Debian", "--cd", "~"]
 ```
 
+## Keeping WSL running
+
+Windows stops a distribution once no Windows process uses it, systemd services included. To keep one up without a terminal open, for a server or the notification relay of an applet here, have Illium start a hidden `wsl.exe` with the session, in `%USERPROFILE%\.config\illium\illium.toml`:
+
+```toml
+startup = ["wsl.exe -d Debian --exec /bin/sleep infinity"]
+```
+
+Nothing is started unless you add this line. The distribution then runs until `wsl --shutdown` or the end of the Windows session.
+
 ## Herdr
 
 [`herdr/`](herdr/README.md) shows the [herdr](https://herdr.dev) servers running in WSL and the agents inside them: which one needs an answer, which one finished unseen, which ones are working. Read-only: no session is focused, stopped or deleted from the popup. A bash script in WSL joins `herdr session list` and one `api snapshot` per server; Illium runs it through `wsl.exe`. Requires bash 5 and jq.
